@@ -1,0 +1,160 @@
+{
+  "source_sha256": "dfc447764f82be365fa9c2beef4e8df89d3919e3da95f5088004797d79695aa2",
+  "dataset": {
+    "raw_rows": 50000,
+    "raw_label_counts": {
+      "positive": 25000,
+      "negative": 25000
+    },
+    "exact_duplicate_rows": 418,
+    "empty_normalized_rows": 0,
+    "normalized_groups_before_conflict_removal": 49576,
+    "conflicting_groups": 0,
+    "conflicting_rows_removed": 0,
+    "nonconflicting_duplicate_rows_removed": 424,
+    "unique_rows": 49576,
+    "unique_label_counts": {
+      "positive": 24881,
+      "negative": 24695
+    }
+  },
+  "split": {
+    "seed": 42,
+    "test_fraction": 0.2,
+    "stratified": true,
+    "train_rows": 39660,
+    "test_rows": 9916,
+    "train_label_counts": {
+      "positive": 19904,
+      "negative": 19756
+    },
+    "test_label_counts": {
+      "positive": 4977,
+      "negative": 4939
+    }
+  },
+  "method": {
+    "normalization": "HTML entity decoding and tag removal, URL removal, case folding, NLTK RegexpTokenizer, whitespace joining, with negation kept",
+    "deduplication": "Performed before splitting using exact normalized token strings. Conflicting groups are discarded and the first source row represents each retained group.",
+    "tfidf": {
+      "fit_on": "training reviews only",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_features": 30000,
+      "vocabulary_size": 30000
+    },
+    "multinomial_nb": {
+      "alpha": 1.0
+    },
+    "linear_svc": {
+      "C": 1.0,
+      "random_state": 42
+    },
+    "textblob": {
+      "analyzer": "PatternAnalyzer on original held-out reviews with HTML cleaned",
+      "decision": "positive when polarity > 0, negative otherwise",
+      "zero_polarity_label": "negative",
+      "zero_polarity_count": 7
+    },
+    "confusion_matrix_label_order": [
+      "negative",
+      "positive"
+    ],
+    "confusion_matrix_axes": "true labels in rows, predicted labels in columns"
+  },
+  "models": {
+    "textblob": {
+      "accuracy": 0.6988705123033482,
+      "macro_precision": 0.7669018046042528,
+      "macro_recall": 0.6978991394429358,
+      "macro_f1": 0.6777248539588201,
+      "per_class": {
+        "negative": {
+          "precision": 0.9006975789905621,
+          "recall": 0.444421947762705,
+          "f1": 0.595173535791757,
+          "support": 4939
+        },
+        "positive": {
+          "precision": 0.6331060302179435,
+          "recall": 0.9513763311231666,
+          "f1": 0.760276172125883,
+          "support": 4977
+        }
+      },
+      "confusion_matrix": [
+        [
+          2195,
+          2744
+        ],
+        [
+          242,
+          4735
+        ]
+      ]
+    },
+    "multinomial_nb": {
+      "accuracy": 0.8834207341670028,
+      "macro_precision": 0.8836233624736345,
+      "macro_recall": 0.8833772832250462,
+      "macro_f1": 0.8833954558502891,
+      "per_class": {
+        "negative": {
+          "precision": 0.8915338439246533,
+          "recall": 0.8720388742660458,
+          "f1": 0.8816786079836233,
+          "support": 4939
+        },
+        "positive": {
+          "precision": 0.8757128810226156,
+          "recall": 0.8947156921840466,
+          "f1": 0.8851123037169549,
+          "support": 4977
+        }
+      },
+      "confusion_matrix": [
+        [
+          4307,
+          632
+        ],
+        [
+          524,
+          4453
+        ]
+      ]
+    },
+    "linear_svc": {
+      "accuracy": 0.9082291246470351,
+      "macro_precision": 0.9083595536840696,
+      "macro_recall": 0.9081960862852295,
+      "macro_f1": 0.9082156828313133,
+      "per_class": {
+        "negative": {
+          "precision": 0.9147621988882026,
+          "recall": 0.8995748127151245,
+          "f1": 0.9071049407921601,
+          "support": 4939
+        },
+        "positive": {
+          "precision": 0.9019569084799367,
+          "recall": 0.9168173598553345,
+          "f1": 0.9093264248704663,
+          "support": 4977
+        }
+      },
+      "confusion_matrix": [
+        [
+          4443,
+          496
+        ],
+        [
+          414,
+          4563
+        ]
+      ]
+    }
+  }
+}

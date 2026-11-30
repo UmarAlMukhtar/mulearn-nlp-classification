@@ -1,0 +1,39 @@
+name: Reproduce analysis
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Download the supplied IMDb CSV
+        run: |
+          mkdir -p data
+          curl --fail --location --max-time 180 --max-filesize 104857600 \
+            'https://drive.google.com/uc?export=download&id=1QtBFsKe13SzgKomT3RGjwKig80hHjGqD' \
+            --output data/IMDBDataset.csv
+          sha256sum --check <<'CHECKSUM'
+          dfc447764f82be365fa9c2beef4e8df89d3919e3da95f5088004797d79695aa2  data/IMDBDataset.csv
+          CHECKSUM
+      - run: python -m unittest discover -s tests
+      - run: python resume_extractor.py
+      - run: python sentiment.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: analysis-results
+          path: |
+            output.json
+            results/
+          if-no-files-found: error

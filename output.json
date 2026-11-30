@@ -1,0 +1,29 @@
+[
+  {
+    "filename": "avery-morgan.txt",
+    "emails": [
+      "avery.morgan@example.com"
+    ],
+    "phones": [
+      "+12025550101"
+    ]
+  },
+  {
+    "filename": "jordan-lee.txt",
+    "emails": [
+      "jordan.lee@example.com"
+    ],
+    "phones": [
+      "+12025550102"
+    ]
+  },
+  {
+    "filename": "riley-patel.txt",
+    "emails": [
+      "riley.patel@example.com"
+    ],
+    "phones": [
+      "+12025550103"
+    ]
+  }
+]
